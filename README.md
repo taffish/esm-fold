@@ -1,37 +1,33 @@
-# taf-esm-fold
+# ESMFold
 
-TAFFISH wrapper for [ESMFold](https://github.com/facebookresearch/esm), the
-protein language model structure-prediction interface from the ESM project.
+ESMFold predicts three-dimensional protein structures from FASTA sequences and writes PDB files.
 
-This repository packages `fair-esm` 2.0.0 with the upstream ESMFold command-line
-script as a TAFFISH tool app. The published command is
-`taf-esm-fold`; the in-container upstream command is `esm-fold`.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Release `2.0.0-r4` keeps the upstream ESM software at `2.0.0` and adds
-TAFFISH model-cache helpers. The image still does not bundle the ESMFold
-weights, but users can now explicitly prepare, check, share, and document the
-Torch cache used for real predictions.
+**TAFFISH Tool** · `esm-fold` · `2.0.0-r4` · [Upstream](https://github.com/facebookresearch/esm) · [TAFFISH Hub](https://taffish.github.io/en/apps/esm-fold/2.0.0-r4/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`.
 
 ```sh
 taf update
-taf install esm-fold
-```
-
-Install the exact release:
-
-```sh
 taf install esm-fold 2.0.0-r4
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Use this dry run to check the model download plan before preparing the cache. No sequence file or weights are needed.
 
 ```sh
-taf install --from .
+taf-esm-fold-v2.0.0-r4 esm-fold-download-models --dry-run
 ```
+
+Read the planned checkpoint files and URLs in the terminal. This command does not download the weights.
 
 ## Usage
 
@@ -82,7 +78,7 @@ taf-esm-fold esm-fold -i proteins.fa -o pdb-out
 taf-esm-fold python -c 'import esm; print(esm.pretrained.esmfold_v1)'
 ```
 
-## GPU And CPU Runtime
+### GPU And CPU Runtime
 
 ESMFold is much more practical with GPU acceleration, but the upstream CLI also
 supports `--cpu-only`. This app therefore uses a conservative automatic GPU
@@ -130,7 +126,65 @@ app-declared runtime arguments.
 Even tiny CPU-only predictions still load/download the full ESMFold model, so
 they are not used as publish smoke tests.
 
-## Scope
+### TAFFISH help
+
+```sh
+taf-esm-fold-v2.0.0-r4 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/esm-fold/2.0.0-r4/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Protein sequences use FASTA format. The output path is a directory for predicted PDB files, separate from the Torch cache that stores the model weights.
+
+## Technical Details
+
+Release: [v2.0.0-r4](https://github.com/taffish/esm-fold/tree/v2.0.0-r4) · [Package manifest](https://github.com/taffish/esm-fold/blob/bea52c5f000f73b9c69214bc08c808bbe335c93a/taffish.toml) · Image: `ghcr.io/taffish/esm-fold:2.0.0-r4`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [ESMFold](https://github.com/facebookresearch/esm), the
+protein language model structure-prediction interface from the ESM project.
+
+This repository packages `fair-esm` 2.0.0 with the upstream ESMFold command-line
+script as a TAFFISH tool app. The published command is
+`taf-esm-fold`; the in-container upstream command is `esm-fold`.
+
+Release `2.0.0-r4` keeps the upstream ESM software at `2.0.0` and adds
+TAFFISH model-cache helpers. The image still does not bundle the ESMFold
+weights, but users can now explicitly prepare, check, share, and document the
+Torch cache used for real predictions.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install esm-fold
+```
+
+Install the exact release:
+
+```sh
+taf install esm-fold 2.0.0-r4
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Scope</summary>
 
 This app exposes the upstream ESMFold FASTA-to-PDB CLI:
 
@@ -248,7 +302,10 @@ databases, or protein visualization tools. ESMFold predicts directly from
 single protein sequences and does not require an MSA database for the standard
 `esm-fold` path.
 
-## Platform
+</details>
+
+<details>
+<summary>Platform</summary>
 
 This release declares native `linux/amd64` only. The container is based on an
 NVIDIA CUDA devel image and installs CUDA-enabled PyTorch plus OpenFold.
@@ -280,7 +337,10 @@ This is a compatibility path, not native Apple GPU support. It needs the full
 model cache, enough Docker Desktop memory, and patience; local validation used
 about 16 GB of Docker VM memory.
 
-## Package
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: esm-fold
@@ -290,7 +350,10 @@ kind: tool
 image: ghcr.io/taffish/esm-fold:2.0.0-r4
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `nvidia/cuda:11.3.1-devel-ubuntu20.04`, installs Python 3, CUDA-enabled PyTorch
@@ -334,7 +397,15 @@ weights and require a real GPU during index validation.
 Manual local validation also completed a CPU-only prediction for a short FASTA
 sequence and produced a PDB file after the model cache was prepared.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
 
 - Project: ESM / ESMFold
 - Homepage: <https://github.com/facebookresearch/esm>
@@ -347,3 +418,7 @@ The ESMFold model weights are distributed by the upstream ESM project and are
 retrieved only when the user explicitly prepares the cache or runs a real
 prediction. They are not included in this TAFFISH app repository or in the
 container image.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
