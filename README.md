@@ -8,6 +8,14 @@ ESMFold predicts three-dimensional protein structures from FASTA sequences and w
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**ESMFold** comes from `fair-esm` 2.0.0. Select `esm-fold` after the TAFFISH launcher for structure prediction. This Linux amd64 build supports NVIDIA GPUs and a memory-intensive CPU mode.
+
+The ESMFold and ESM2 checkpoints are separate. `esm-fold-download-models` fetches them over the network and `esm-fold-check-models` checks the local cache. The downloader checks file sizes. Full loading is a separate check.
+
+PyTorch can also download missing checkpoints at runtime. Check the local cache before offline use.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
