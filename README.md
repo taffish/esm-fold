@@ -2,9 +2,14 @@
 
 ESMFold predicts three-dimensional protein structures from FASTA sequences and writes PDB files.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+ESMFold is developed by the [ESMFold project](https://github.com/facebookresearch/esm). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `esm-fold` · `2.0.0-r4` · [Upstream](https://github.com/facebookresearch/esm) · [TAFFISH Hub](https://taffish.github.io/en/apps/esm-fold/2.0.0-r4/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `esm-fold` · `2.0.0-r4`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/esm-fold/2.0.0-r4/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/esm-fold) and [GHCR](https://github.com/taffish/esm-fold/pkgs/container/esm-fold).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
