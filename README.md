@@ -8,7 +8,7 @@ ESMFold is developed by the [ESMFold project](https://github.com/facebookresearc
 
 **TAFFISH Tool** · `esm-fold` · `2.0.0-r4`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/esm-fold/2.0.0-r4/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/esm-fold/2.0.0-r4/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/esm-fold) and [GHCR](https://github.com/taffish/esm-fold/pkgs/container/esm-fold).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
